@@ -1,0 +1,4 @@
+{
+    "library": "spring-boot4-restclient",
+    "artifactId": "swagger-petstore-spring-boot4-restclient"
+}
