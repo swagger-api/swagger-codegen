@@ -26,7 +26,7 @@ fi
 
 # if you've executed sbt assembly previously it will use that instead.
 export JAVA_OPTS="${JAVA_OPTS} -Xmx1024M -Dlogback.configurationFile=bin/logback.xml"
-ags="$@ generate -i modules/swagger-codegen/src/test/resources/3_0_0/petstore.yaml -l java -c bin/java-petstore-spring-boot4-restclient.json -o samples/client/petstore/java/spring-boot4-restclient -DhideGenerationTimestamp=true"
+ags="$@ generate -i modules/swagger-codegen/src/test/resources/3_0_0/petstore-with-fake-endpoints-models-for-testing.yaml -l java -c bin/java-petstore-spring-boot4-restclient.json -o samples/client/petstore/java/spring-boot4-restclient -DhideGenerationTimestamp=true"
 
 echo "Removing files and folders under samples/client/petstore/java/spring-boot4-restclient/src/main"
 rm -rf samples/client/petstore/java/spring-boot4-restclient/src/main

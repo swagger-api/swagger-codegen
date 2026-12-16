@@ -3,6 +3,7 @@ package io.swagger.client.api;
 import io.swagger.client.ApiClient;
 
 import io.swagger.client.model.AllPetsResponse;
+import java.io.File;
 import io.swagger.client.model.ModelApiResponse;
 import io.swagger.client.model.Pet;
 import io.swagger.client.model.SinglePetResponse;
@@ -96,8 +97,7 @@ public class PetApi {
     /**
      * Deletes a pet
      * 
-     * <p><b>400</b> - Invalid ID supplied
-     * <p><b>404</b> - Pet not found
+     * <p><b>400</b> - Invalid pet value
      * @param petId Pet id to delete (required)
      * @param apiKey  (optional)
      * @throws RestClientException if an error occurs while attempting to invoke the API
@@ -109,8 +109,7 @@ public class PetApi {
     /**
      * Deletes a pet
      * 
-     * <p><b>400</b> - Invalid ID supplied
-     * <p><b>404</b> - Pet not found
+     * <p><b>400</b> - Invalid pet value
      * @param petId Pet id to delete (required)
      * @param apiKey  (optional)
      * @return ResponseEntity&lt;Void&gt;
@@ -218,10 +217,10 @@ public class PetApi {
         final MultiValueMap<String, String> queryParams = new LinkedMultiValueMap<String, String>();
         final HttpHeaders headerParams = new HttpHeaders();
         final MultiValueMap<String, Object> formParams = new LinkedMultiValueMap<String, Object>();
-        queryParams.putAll(apiClient.parameterToMultiValueMap(ApiClient.CollectionFormat.valueOf("multi".toUpperCase()), "status", status));
+        queryParams.putAll(apiClient.parameterToMultiValueMap(ApiClient.CollectionFormat.valueOf("csv".toUpperCase()), "status", status));
 
         final String[] accepts = { 
-            "application/json", "application/xml"
+            "application/xml", "application/json"
          };
         final List<MediaType> accept = apiClient.selectHeaderAccept(accepts);
         final String[] contentTypes = {  };
@@ -234,7 +233,7 @@ public class PetApi {
     }
     /**
      * Finds Pets by tags
-     * Muliple tags can be provided with comma separated strings. Use\\ \\ tag1, tag2, tag3 for testing.
+     * Multiple tags can be provided with comma separated strings. Use tag1, tag2, tag3 for testing.
      * <p><b>200</b> - successful operation
      * <p><b>400</b> - Invalid tag value
      * @param tags Tags to filter by (required)
@@ -248,7 +247,7 @@ public class PetApi {
 
     /**
      * Finds Pets by tags
-     * Muliple tags can be provided with comma separated strings. Use\\ \\ tag1, tag2, tag3 for testing.
+     * Multiple tags can be provided with comma separated strings. Use tag1, tag2, tag3 for testing.
      * <p><b>200</b> - successful operation
      * <p><b>400</b> - Invalid tag value
      * @param tags Tags to filter by (required)
@@ -267,10 +266,10 @@ public class PetApi {
         final MultiValueMap<String, String> queryParams = new LinkedMultiValueMap<String, String>();
         final HttpHeaders headerParams = new HttpHeaders();
         final MultiValueMap<String, Object> formParams = new LinkedMultiValueMap<String, Object>();
-        queryParams.putAll(apiClient.parameterToMultiValueMap(ApiClient.CollectionFormat.valueOf("multi".toUpperCase()), "tags", tags));
+        queryParams.putAll(apiClient.parameterToMultiValueMap(ApiClient.CollectionFormat.valueOf("csv".toUpperCase()), "tags", tags));
 
         final String[] accepts = { 
-            "application/json", "application/xml"
+            "application/xml", "application/json"
          };
         final List<MediaType> accept = apiClient.selectHeaderAccept(accepts);
         final String[] contentTypes = {  };
@@ -359,7 +358,7 @@ public class PetApi {
         final MultiValueMap<String, Object> formParams = new LinkedMultiValueMap<String, Object>();
 
         final String[] accepts = { 
-            "application/json", "application/xml"
+            "application/xml", "application/json"
          };
         final List<MediaType> accept = apiClient.selectHeaderAccept(accepts);
         final String[] contentTypes = {  };
@@ -514,12 +513,13 @@ public class PetApi {
      * 
      * <p><b>200</b> - successful operation
      * @param petId ID of pet to update (required)
-     * @param body  (optional)
+     * @param additionalMetadata  (optional)
+     * @param file  (optional)
      * @return ModelApiResponse
      * @throws RestClientException if an error occurs while attempting to invoke the API
      */
-    public ModelApiResponse uploadFile(Long petId, Object body) throws RestClientException {
-        return uploadFileWithHttpInfo(petId, body).getBody();
+    public ModelApiResponse uploadFile(Long petId, String additionalMetadata, File file) throws RestClientException {
+        return uploadFileWithHttpInfo(petId, additionalMetadata, file).getBody();
     }
 
     /**
@@ -527,12 +527,13 @@ public class PetApi {
      * 
      * <p><b>200</b> - successful operation
      * @param petId ID of pet to update (required)
-     * @param body  (optional)
+     * @param additionalMetadata  (optional)
+     * @param file  (optional)
      * @return ResponseEntity&lt;ModelApiResponse&gt;
      * @throws RestClientException if an error occurs while attempting to invoke the API
      */
-    public ResponseEntity<ModelApiResponse> uploadFileWithHttpInfo(Long petId, Object body) throws RestClientException {
-        Object postBody = body;
+    public ResponseEntity<ModelApiResponse> uploadFileWithHttpInfo(Long petId, String additionalMetadata, File file) throws RestClientException {
+        Object postBody = null;
         // verify the required parameter 'petId' is set
         if (petId == null) {
             throw new HttpClientErrorException(HttpStatus.BAD_REQUEST, "Missing the required parameter 'petId' when calling uploadFile");
@@ -545,13 +546,17 @@ public class PetApi {
         final MultiValueMap<String, String> queryParams = new LinkedMultiValueMap<String, String>();
         final HttpHeaders headerParams = new HttpHeaders();
         final MultiValueMap<String, Object> formParams = new LinkedMultiValueMap<String, Object>();
+        if (additionalMetadata != null)
+            formParams.add("additionalMetadata", additionalMetadata);
+        if (file != null)
+            formParams.add("file", new FileSystemResource(file));
 
         final String[] accepts = { 
             "application/json"
          };
         final List<MediaType> accept = apiClient.selectHeaderAccept(accepts);
         final String[] contentTypes = { 
-            "application/octet-stream"
+            "multipart/form-data"
          };
         final MediaType contentType = apiClient.selectHeaderContentType(contentTypes);
 

@@ -80,7 +80,7 @@ public class UserApi {
         final String[] accepts = {  };
         final List<MediaType> accept = apiClient.selectHeaderAccept(accepts);
         final String[] contentTypes = { 
-            "application/json"
+            "*/*"
          };
         final MediaType contentType = apiClient.selectHeaderContentType(contentTypes);
 
@@ -123,7 +123,7 @@ public class UserApi {
         final String[] accepts = {  };
         final List<MediaType> accept = apiClient.selectHeaderAccept(accepts);
         final String[] contentTypes = { 
-            "application/json"
+            "*/*"
          };
         final MediaType contentType = apiClient.selectHeaderContentType(contentTypes);
 
@@ -166,7 +166,7 @@ public class UserApi {
         final String[] accepts = {  };
         final List<MediaType> accept = apiClient.selectHeaderAccept(accepts);
         final String[] contentTypes = { 
-            "application/json"
+            "*/*"
          };
         final MediaType contentType = apiClient.selectHeaderContentType(contentTypes);
 
@@ -227,7 +227,7 @@ public class UserApi {
      * <p><b>200</b> - successful operation
      * <p><b>400</b> - Invalid username supplied
      * <p><b>404</b> - User not found
-     * @param username The name that needs to be fetched. Use user1 for testing. (required)
+     * @param username The name that needs to be fetched. Use user1 for testing.  (required)
      * @return User
      * @throws RestClientException if an error occurs while attempting to invoke the API
      */
@@ -241,7 +241,7 @@ public class UserApi {
      * <p><b>200</b> - successful operation
      * <p><b>400</b> - Invalid username supplied
      * <p><b>404</b> - User not found
-     * @param username The name that needs to be fetched. Use user1 for testing. (required)
+     * @param username The name that needs to be fetched. Use user1 for testing.  (required)
      * @return ResponseEntity&lt;User&gt;
      * @throws RestClientException if an error occurs while attempting to invoke the API
      */
@@ -261,7 +261,7 @@ public class UserApi {
         final MultiValueMap<String, Object> formParams = new LinkedMultiValueMap<String, Object>();
 
         final String[] accepts = { 
-            "application/json", "application/xml"
+            "application/xml", "application/json"
          };
         final List<MediaType> accept = apiClient.selectHeaderAccept(accepts);
         final String[] contentTypes = {  };
@@ -315,7 +315,7 @@ public class UserApi {
         queryParams.putAll(apiClient.parameterToMultiValueMap(null, "password", password));
 
         final String[] accepts = { 
-            "application/json", "application/xml"
+            "application/xml", "application/json"
          };
         final List<MediaType> accept = apiClient.selectHeaderAccept(accepts);
         final String[] contentTypes = {  };
@@ -367,11 +367,11 @@ public class UserApi {
      * <p><b>400</b> - Invalid user supplied
      * <p><b>404</b> - User not found
      * @param body Updated user object (required)
-     * @param username name that need to be updated (required)
+     * @param username name that need to be deleted (required)
      * @throws RestClientException if an error occurs while attempting to invoke the API
      */
-    public void userUsernamePut(User body, String username) throws RestClientException {
-        userUsernamePutWithHttpInfo(body, username);
+    public void updateUser(User body, String username) throws RestClientException {
+        updateUserWithHttpInfo(body, username);
     }
 
     /**
@@ -380,19 +380,19 @@ public class UserApi {
      * <p><b>400</b> - Invalid user supplied
      * <p><b>404</b> - User not found
      * @param body Updated user object (required)
-     * @param username name that need to be updated (required)
+     * @param username name that need to be deleted (required)
      * @return ResponseEntity&lt;Void&gt;
      * @throws RestClientException if an error occurs while attempting to invoke the API
      */
-    public ResponseEntity<Void> userUsernamePutWithHttpInfo(User body, String username) throws RestClientException {
+    public ResponseEntity<Void> updateUserWithHttpInfo(User body, String username) throws RestClientException {
         Object postBody = body;
         // verify the required parameter 'body' is set
         if (body == null) {
-            throw new HttpClientErrorException(HttpStatus.BAD_REQUEST, "Missing the required parameter 'body' when calling userUsernamePut");
+            throw new HttpClientErrorException(HttpStatus.BAD_REQUEST, "Missing the required parameter 'body' when calling updateUser");
         }
         // verify the required parameter 'username' is set
         if (username == null) {
-            throw new HttpClientErrorException(HttpStatus.BAD_REQUEST, "Missing the required parameter 'username' when calling userUsernamePut");
+            throw new HttpClientErrorException(HttpStatus.BAD_REQUEST, "Missing the required parameter 'username' when calling updateUser");
         }
         // create path and map variables
         final Map<String, Object> uriVariables = new HashMap<String, Object>();
@@ -406,7 +406,7 @@ public class UserApi {
         final String[] accepts = {  };
         final List<MediaType> accept = apiClient.selectHeaderAccept(accepts);
         final String[] contentTypes = { 
-            "application/json"
+            "*/*"
          };
         final MediaType contentType = apiClient.selectHeaderContentType(contentTypes);
 

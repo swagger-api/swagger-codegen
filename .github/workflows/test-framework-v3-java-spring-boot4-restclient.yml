@@ -74,7 +74,7 @@ jobs:
         with:
           language: java
           job-name: ${{ env.JOB_NAME }}
-          spec-url: https://raw.githubusercontent.com/swagger-api/swagger-codegen/3.0.0/modules/swagger-codegen/src/test/resources/3_0_0/petstore.yaml
+          spec-url: https://raw.githubusercontent.com/swagger-api/swagger-codegen/3.0.0/modules/swagger-codegen/src/test/resources/3_0_0/petstore-with-fake-endpoints-models-for-testing.yaml
           options: "--library spring-boot4-restclient"
       - id: outcome
         run: |

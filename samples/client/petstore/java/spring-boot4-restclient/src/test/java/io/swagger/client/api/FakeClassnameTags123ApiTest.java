@@ -1,6 +1,6 @@
 /*
  * Swagger Petstore
- * This is a sample Petstore server.  You can find out more about Swagger at [http://swagger.io](http://swagger.io) or on [irc.freenode.net, #swagger](http://swagger.io/irc/). 
+ * This spec is mainly for testing Petstore server and contains fake endpoints, models. Please do not use this for any other purpose. Special characters: \" \\
  *
  * OpenAPI spec version: 1.0.0
  * Contact: apiteam@swagger.io
@@ -12,6 +12,7 @@
 
 package io.swagger.client.api;
 
+import io.swagger.client.model.Client;
 import org.junit.jupiter.api.Disabled;
 import org.junit.jupiter.api.Test;
 import org.springframework.web.client.RestClientException;
@@ -22,15 +23,15 @@ import java.util.List;
 import java.util.Map;
 
 /**
- * API tests for DefaultApi
+ * API tests for FakeClassnameTags123Api
  */
 @Disabled
-public class DefaultApiTest {
+public class FakeClassnameTags123ApiTest {
 
-    private final DefaultApi api = new DefaultApi();
+    private final FakeClassnameTags123Api api = new FakeClassnameTags123Api();
 
     /**
-     * 
+     * To test class name in snake case
      *
      * 
      *
@@ -38,8 +39,9 @@ public class DefaultApiTest {
      *          if the Api call fails
      */
     @Test
-    public void testMethodTest() {
-        List<String> response = api.testMethod();
+    public void testClassnameTest() {
+        Client body = null;
+        Client response = api.testClassname(body);
 
         // TODO: test validations
     }

@@ -1,6 +1,6 @@
 /*
  * Swagger Petstore
- * This is a sample Petstore server.  You can find out more about Swagger at [http://swagger.io](http://swagger.io) or on [irc.freenode.net, #swagger](http://swagger.io/irc/). 
+ * This spec is mainly for testing Petstore server and contains fake endpoints, models. Please do not use this for any other purpose. Special characters: \" \\
  *
  * OpenAPI spec version: 1.0.0
  * Contact: apiteam@swagger.io
@@ -13,6 +13,7 @@
 package io.swagger.client.api;
 
 import io.swagger.client.model.AllPetsResponse;
+import java.io.File;
 import io.swagger.client.model.ModelApiResponse;
 import io.swagger.client.model.Pet;
 import io.swagger.client.model.SinglePetResponse;
@@ -98,7 +99,7 @@ public class PetApiTest {
     /**
      * Finds Pets by tags
      *
-     * Muliple tags can be provided with comma separated strings. Use\\ \\ tag1, tag2, tag3 for testing.
+     * Multiple tags can be provided with comma separated strings. Use tag1, tag2, tag3 for testing.
      *
      * @throws RestClientException
      *          if the Api call fails
@@ -196,8 +197,9 @@ public class PetApiTest {
     @Test
     public void uploadFileTest() {
         Long petId = null;
-        Object body = null;
-        ModelApiResponse response = api.uploadFile(petId, body);
+        String additionalMetadata = null;
+        File file = null;
+        ModelApiResponse response = api.uploadFile(petId, additionalMetadata, file);
 
         // TODO: test validations
     }

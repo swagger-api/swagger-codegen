@@ -48,26 +48,26 @@ public class StoreApi {
 
     /**
      * Delete purchase order by ID
-     * For valid response try integer IDs with positive integer value.\\ \\ Negative or non-integer values will generate API errors
+     * For valid response try integer IDs with value &lt; 1000. Anything above 1000 or nonintegers will generate API errors
      * <p><b>400</b> - Invalid ID supplied
      * <p><b>404</b> - Order not found
      * @param orderId ID of the order that needs to be deleted (required)
      * @throws RestClientException if an error occurs while attempting to invoke the API
      */
-    public void deleteOrder(Long orderId) throws RestClientException {
+    public void deleteOrder(String orderId) throws RestClientException {
         deleteOrderWithHttpInfo(orderId);
     }
 
     /**
      * Delete purchase order by ID
-     * For valid response try integer IDs with positive integer value.\\ \\ Negative or non-integer values will generate API errors
+     * For valid response try integer IDs with value &lt; 1000. Anything above 1000 or nonintegers will generate API errors
      * <p><b>400</b> - Invalid ID supplied
      * <p><b>404</b> - Order not found
      * @param orderId ID of the order that needs to be deleted (required)
      * @return ResponseEntity&lt;Void&gt;
      * @throws RestClientException if an error occurs while attempting to invoke the API
      */
-    public ResponseEntity<Void> deleteOrderWithHttpInfo(Long orderId) throws RestClientException {
+    public ResponseEntity<Void> deleteOrderWithHttpInfo(String orderId) throws RestClientException {
         Object postBody = null;
         // verify the required parameter 'orderId' is set
         if (orderId == null) {
@@ -75,8 +75,8 @@ public class StoreApi {
         }
         // create path and map variables
         final Map<String, Object> uriVariables = new HashMap<String, Object>();
-        uriVariables.put("orderId", orderId);
-        String path = UriComponentsBuilder.fromPath("/store/order/{orderId}").encode().buildAndExpand(uriVariables).toUriString();
+        uriVariables.put("order_id", orderId);
+        String path = UriComponentsBuilder.fromPath("/store/order/{order_id}").encode().buildAndExpand(uriVariables).toUriString();
         
         final MultiValueMap<String, String> queryParams = new LinkedMultiValueMap<String, String>();
         final HttpHeaders headerParams = new HttpHeaders();
@@ -132,7 +132,7 @@ public class StoreApi {
     }
     /**
      * Find purchase order by ID
-     * For valid response try integer IDs with value &gt;&#x3D; 1 and &lt;&#x3D; 10.\\ \\ Other values will generated exceptions
+     * For valid response try integer IDs with value &lt;&#x3D; 5 or &gt; 10. Other values will generated exceptions
      * <p><b>200</b> - successful operation
      * <p><b>400</b> - Invalid ID supplied
      * <p><b>404</b> - Order not found
@@ -146,7 +146,7 @@ public class StoreApi {
 
     /**
      * Find purchase order by ID
-     * For valid response try integer IDs with value &gt;&#x3D; 1 and &lt;&#x3D; 10.\\ \\ Other values will generated exceptions
+     * For valid response try integer IDs with value &lt;&#x3D; 5 or &gt; 10. Other values will generated exceptions
      * <p><b>200</b> - successful operation
      * <p><b>400</b> - Invalid ID supplied
      * <p><b>404</b> - Order not found
@@ -162,15 +162,15 @@ public class StoreApi {
         }
         // create path and map variables
         final Map<String, Object> uriVariables = new HashMap<String, Object>();
-        uriVariables.put("orderId", orderId);
-        String path = UriComponentsBuilder.fromPath("/store/order/{orderId}").encode().buildAndExpand(uriVariables).toUriString();
+        uriVariables.put("order_id", orderId);
+        String path = UriComponentsBuilder.fromPath("/store/order/{order_id}").encode().buildAndExpand(uriVariables).toUriString();
         
         final MultiValueMap<String, String> queryParams = new LinkedMultiValueMap<String, String>();
         final HttpHeaders headerParams = new HttpHeaders();
         final MultiValueMap<String, Object> formParams = new LinkedMultiValueMap<String, Object>();
 
         final String[] accepts = { 
-            "application/json", "application/xml"
+            "application/xml", "application/json"
          };
         final List<MediaType> accept = apiClient.selectHeaderAccept(accepts);
         final String[] contentTypes = {  };
@@ -216,11 +216,11 @@ public class StoreApi {
         final MultiValueMap<String, Object> formParams = new LinkedMultiValueMap<String, Object>();
 
         final String[] accepts = { 
-            "application/json", "application/xml"
+            "application/xml", "application/json"
          };
         final List<MediaType> accept = apiClient.selectHeaderAccept(accepts);
         final String[] contentTypes = { 
-            "application/json"
+            "*/*"
          };
         final MediaType contentType = apiClient.selectHeaderContentType(contentTypes);
 

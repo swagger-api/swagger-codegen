@@ -1,6 +1,6 @@
 /*
  * Swagger Petstore
- * This is a sample Petstore server.  You can find out more about Swagger at [http://swagger.io](http://swagger.io) or on [irc.freenode.net, #swagger](http://swagger.io/irc/). 
+ * This spec is mainly for testing Petstore server and contains fake endpoints, models. Please do not use this for any other purpose. Special characters: \" \\
  *
  * OpenAPI spec version: 1.0.0
  * Contact: apiteam@swagger.io
@@ -17,76 +17,19 @@ import java.util.Arrays;
 import com.fasterxml.jackson.annotation.JsonProperty;
 import com.fasterxml.jackson.annotation.JsonCreator;
 import com.fasterxml.jackson.annotation.JsonValue;
-import io.swagger.client.model.Category;
-import io.swagger.client.model.Pet;
-import io.swagger.client.model.Tag;
+import io.swagger.client.model.Animal;
 import io.swagger.v3.oas.annotations.media.Schema;
-import java.util.List;
 /**
  * Dog
  */
 
 
 
-public class Dog extends Pet implements OneOfAllPetsResponseItems, OneOfSinglePetResponsePet {
-  @JsonProperty("bark")
-  private Boolean bark = null;
+public class Dog extends Animal implements OneOfAllPetsResponseItems, OneOfSinglePetResponsePet {
+  @JsonProperty("breed")
+  private String breed = null;
 
-  /**
-   * Gets or Sets breed
-   */
-  public enum BreedEnum {
-    DINGO("Dingo"),
-    HUSKY("Husky"),
-    RETRIEVER("Retriever"),
-    SHEPHERD("Shepherd");
-
-    private String value;
-
-    BreedEnum(String value) {
-      this.value = value;
-    }
-    @JsonValue
-    public String getValue() {
-      return value;
-    }
-
-    @Override
-    public String toString() {
-      return String.valueOf(value);
-    }
-    @JsonCreator
-    public static BreedEnum fromValue(String input) {
-      for (BreedEnum b : BreedEnum.values()) {
-        if (b.value.equals(input)) {
-          return b;
-        }
-      }
-      return null;
-    }
-
-  }  @JsonProperty("breed")
-  private BreedEnum breed = null;
-
-  public Dog bark(Boolean bark) {
-    this.bark = bark;
-    return this;
-  }
-
-   /**
-   * Get bark
-   * @return bark
-  **/
-  @Schema(description = "")
-  public Boolean isBark() {
-    return bark;
-  }
-
-  public void setBark(Boolean bark) {
-    this.bark = bark;
-  }
-
-  public Dog breed(BreedEnum breed) {
+  public Dog breed(String breed) {
     this.breed = breed;
     return this;
   }
@@ -96,11 +39,11 @@ public class Dog extends Pet implements OneOfAllPetsResponseItems, OneOfSinglePe
    * @return breed
   **/
   @Schema(description = "")
-  public BreedEnum getBreed() {
+  public String getBreed() {
     return breed;
   }
 
-  public void setBreed(BreedEnum breed) {
+  public void setBreed(String breed) {
     this.breed = breed;
   }
 
@@ -114,14 +57,13 @@ public class Dog extends Pet implements OneOfAllPetsResponseItems, OneOfSinglePe
       return false;
     }
     Dog dog = (Dog) o;
-    return Objects.equals(this.bark, dog.bark) &&
-        Objects.equals(this.breed, dog.breed) &&
+    return Objects.equals(this.breed, dog.breed) &&
         super.equals(o);
   }
 
   @Override
   public int hashCode() {
-    return Objects.hash(bark, breed, super.hashCode());
+    return Objects.hash(breed, super.hashCode());
   }
 
 
@@ -130,7 +72,6 @@ public class Dog extends Pet implements OneOfAllPetsResponseItems, OneOfSinglePe
     StringBuilder sb = new StringBuilder();
     sb.append("class Dog {\n");
     sb.append("    ").append(toIndentedString(super.toString())).append("\n");
-    sb.append("    bark: ").append(toIndentedString(bark)).append("\n");
     sb.append("    breed: ").append(toIndentedString(breed)).append("\n");
     sb.append("}");
     return sb.toString();

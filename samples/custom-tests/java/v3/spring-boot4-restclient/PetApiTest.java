@@ -4,6 +4,7 @@ import com.fasterxml.jackson.annotation.JsonInclude;
 import com.sun.net.httpserver.HttpServer;
 import io.swagger.client.ApiClient;
 import io.swagger.client.model.Pet;
+import ch.qos.logback.classic.Level;
 import ch.qos.logback.classic.Logger;
 import ch.qos.logback.classic.spi.ILoggingEvent;
 import ch.qos.logback.core.read.ListAppender;
@@ -99,7 +100,9 @@ public class PetApiTest {
 
     @Test
     void missingRequiredParameterFailsBeforeCall() {
-        assertThrows(HttpClientErrorException.class, () -> api.getPetById(null));
+        HttpClientErrorException e = assertThrows(HttpClientErrorException.class, () -> api.getPetById(null));
+        assertEquals(400, e.getStatusCode().value());
+        assertTrue(e.getMessage().contains("Missing the required parameter 'petId'"), e.getMessage());
         assertNull(lastRequestLine.get());
     }
 
@@ -138,6 +141,8 @@ public class PetApiTest {
     @Test
     void debugLogMasksCredentials() {
         Logger logger = (Logger) LoggerFactory.getLogger(ApiClient.class.getName() + "$ApiClientHttpRequestInterceptor");
+        Level previousLevel = logger.getLevel();
+        logger.setLevel(Level.DEBUG);
         ListAppender<ILoggingEvent> appender = new ListAppender<>();
         appender.start();
         logger.addAppender(appender);
@@ -149,6 +154,8 @@ public class PetApiTest {
             api.getPetById(1L);
         } finally {
             logger.detachAppender(appender);
+            appender.stop();
+            logger.setLevel(previousLevel);
         }
         String log = appender.list.stream().map(ILoggingEvent::getFormattedMessage).collect(Collectors.joining("\n"));
         assertFalse(log.contains("SECRET-API-KEY"), log);

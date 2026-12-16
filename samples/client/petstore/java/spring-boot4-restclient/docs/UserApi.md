@@ -1,6 +1,6 @@
 # UserApi
 
-All URIs are relative to */*
+All URIs are relative to *http://petstore.swagger.io:80/v2*
 
 Method | HTTP request | Description
 ------------- | ------------- | -------------
@@ -11,7 +11,7 @@ Method | HTTP request | Description
 [**getUserByName**](UserApi.md#getUserByName) | **GET** /user/{username} | Get user by user name
 [**loginUser**](UserApi.md#loginUser) | **GET** /user/login | Logs user into the system
 [**logoutUser**](UserApi.md#logoutUser) | **GET** /user/logout | Logs out current logged in user session
-[**userUsernamePut**](UserApi.md#userUsernamePut) | **PUT** /user/{username} | Updated user
+[**updateUser**](UserApi.md#updateUser) | **PUT** /user/{username} | Updated user
 
 <a name="createUser"></a>
 # **createUser**
@@ -56,7 +56,7 @@ No authorization required
 
 ### HTTP request headers
 
- - **Content-Type**: application/json
+ - **Content-Type**: */*
  - **Accept**: Not defined
 
 <a name="createUsersWithArrayInput"></a>
@@ -100,7 +100,7 @@ No authorization required
 
 ### HTTP request headers
 
- - **Content-Type**: application/json
+ - **Content-Type**: */*
  - **Accept**: Not defined
 
 <a name="createUsersWithListInput"></a>
@@ -144,7 +144,7 @@ No authorization required
 
 ### HTTP request headers
 
- - **Content-Type**: application/json
+ - **Content-Type**: */*
  - **Accept**: Not defined
 
 <a name="deleteUser"></a>
@@ -209,7 +209,7 @@ Get user by user name
 ApiClient defaultClient = new ApiClient();
 
 UserApi apiInstance = new UserApi(defaultClient);
-String username = "username_example"; // String | The name that needs to be fetched. Use user1 for testing.
+String username = "username_example"; // String | The name that needs to be fetched. Use user1 for testing. 
 try {
     User result = apiInstance.getUserByName(username);
     System.out.println(result);
@@ -223,7 +223,7 @@ try {
 
 Name | Type | Description  | Notes
 ------------- | ------------- | ------------- | -------------
- **username** | **String**| The name that needs to be fetched. Use user1 for testing. |
+ **username** | **String**| The name that needs to be fetched. Use user1 for testing.  |
 
 ### Return type
 
@@ -236,7 +236,7 @@ No authorization required
 ### HTTP request headers
 
  - **Content-Type**: Not defined
- - **Accept**: application/json, application/xml
+ - **Accept**: application/xml, application/json
 
 <a name="loginUser"></a>
 # **loginUser**
@@ -283,7 +283,7 @@ No authorization required
 ### HTTP request headers
 
  - **Content-Type**: Not defined
- - **Accept**: application/json, application/xml
+ - **Accept**: application/xml, application/json
 
 <a name="logoutUser"></a>
 # **logoutUser**
@@ -325,9 +325,9 @@ No authorization required
  - **Content-Type**: Not defined
  - **Accept**: Not defined
 
-<a name="userUsernamePut"></a>
-# **userUsernamePut**
-> userUsernamePut(body, username)
+<a name="updateUser"></a>
+# **updateUser**
+> updateUser(body, username)
 
 Updated user
 
@@ -344,11 +344,11 @@ ApiClient defaultClient = new ApiClient();
 
 UserApi apiInstance = new UserApi(defaultClient);
 User body = new User(); // User | Updated user object
-String username = "username_example"; // String | name that need to be updated
+String username = "username_example"; // String | name that need to be deleted
 try {
-    apiInstance.userUsernamePut(body, username);
+    apiInstance.updateUser(body, username);
 } catch (RestClientException e) {
-    System.err.println("Exception when calling UserApi#userUsernamePut");
+    System.err.println("Exception when calling UserApi#updateUser");
     e.printStackTrace();
 }
 ```
@@ -358,7 +358,7 @@ try {
 Name | Type | Description  | Notes
 ------------- | ------------- | ------------- | -------------
  **body** | [**User**](User.md)| Updated user object |
- **username** | **String**| name that need to be updated |
+ **username** | **String**| name that need to be deleted |
 
 ### Return type
 
@@ -370,6 +370,6 @@ No authorization required
 
 ### HTTP request headers
 
- - **Content-Type**: application/json
+ - **Content-Type**: */*
  - **Accept**: Not defined
 

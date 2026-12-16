@@ -73,7 +73,7 @@ public class ApiClient {
 
     private HttpHeaders defaultHeaders = new HttpHeaders();
 
-    private String basePath = "/";
+    private String basePath = "http://petstore.swagger.io:80/v2";
 
     private RestClient restClient;
 
@@ -112,7 +112,8 @@ public class ApiClient {
         // Setup authentications (key: authentication name, value: authentication).
     authentications = new HashMap<String, Authentication>();
     authentications.put("api_key", new ApiKeyAuth("header", "api_key"));
-    authentications.put("bearer", new OAuth());
+    authentications.put("api_key_query", new ApiKeyAuth("query", "api_key_query"));
+    authentications.put("http_basic_test", new HttpBasicAuth());
     authentications.put("petstore_auth", new OAuth());
         // Prevent the authentications from being modified.
         authentications = Collections.unmodifiableMap(authentications);

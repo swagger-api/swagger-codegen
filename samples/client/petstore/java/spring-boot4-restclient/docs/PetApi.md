@@ -1,6 +1,6 @@
 # PetApi
 
-All URIs are relative to */*
+All URIs are relative to *http://petstore.swagger.io:80/v2*
 
 Method | HTTP request | Description
 ------------- | ------------- | -------------
@@ -211,7 +211,7 @@ Name | Type | Description  | Notes
 ### HTTP request headers
 
  - **Content-Type**: Not defined
- - **Accept**: application/json, application/xml
+ - **Accept**: application/xml, application/json
 
 <a name="findPetsByTags"></a>
 # **findPetsByTags**
@@ -219,7 +219,7 @@ Name | Type | Description  | Notes
 
 Finds Pets by tags
 
-Muliple tags can be provided with comma separated strings. Use\\ \\ tag1, tag2, tag3 for testing.
+Multiple tags can be provided with comma separated strings. Use tag1, tag2, tag3 for testing.
 
 ### Example
 ```java
@@ -263,7 +263,7 @@ Name | Type | Description  | Notes
 ### HTTP request headers
 
  - **Content-Type**: Not defined
- - **Accept**: application/json, application/xml
+ - **Accept**: application/xml, application/json
 
 <a name="getAllPets"></a>
 # **getAllPets**
@@ -358,7 +358,7 @@ Name | Type | Description  | Notes
 ### HTTP request headers
 
  - **Content-Type**: Not defined
- - **Accept**: application/json, application/xml
+ - **Accept**: application/xml, application/json
 
 <a name="getRandomPet"></a>
 # **getRandomPet**
@@ -505,7 +505,7 @@ null (empty response body)
 
 <a name="uploadFile"></a>
 # **uploadFile**
-> ModelApiResponse uploadFile(petId, body)
+> ModelApiResponse uploadFile(petId, additionalMetadata, file)
 
 uploads an image
 
@@ -525,9 +525,10 @@ petstore_auth.setAccessToken("YOUR ACCESS TOKEN");
 
 PetApi apiInstance = new PetApi(defaultClient);
 Long petId = 789L; // Long | ID of pet to update
-Object body = null; // Object | 
+String additionalMetadata = "additionalMetadata_example"; // String | 
+File file = new File("file_example"); // File | 
 try {
-    ModelApiResponse result = apiInstance.uploadFile(petId, body);
+    ModelApiResponse result = apiInstance.uploadFile(petId, additionalMetadata, file);
     System.out.println(result);
 } catch (RestClientException e) {
     System.err.println("Exception when calling PetApi#uploadFile");
@@ -540,7 +541,8 @@ try {
 Name | Type | Description  | Notes
 ------------- | ------------- | ------------- | -------------
  **petId** | **Long**| ID of pet to update |
- **body** | **Object**|  | [optional]
+ **additionalMetadata** | **String**|  | [optional]
+ **file** | **File**|  | [optional]
 
 ### Return type
 
@@ -552,6 +554,6 @@ Name | Type | Description  | Notes
 
 ### HTTP request headers
 
- - **Content-Type**: application/octet-stream
+ - **Content-Type**: multipart/form-data
  - **Accept**: application/json
 

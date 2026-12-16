@@ -1,6 +1,6 @@
 /*
  * Swagger Petstore
- * This is a sample Petstore server.  You can find out more about Swagger at [http://swagger.io](http://swagger.io) or on [irc.freenode.net, #swagger](http://swagger.io/irc/). 
+ * This spec is mainly for testing Petstore server and contains fake endpoints, models. Please do not use this for any other purpose. Special characters: \" \\
  *
  * OpenAPI spec version: 1.0.0
  * Contact: apiteam@swagger.io
@@ -17,58 +17,34 @@ import java.util.Arrays;
 import com.fasterxml.jackson.annotation.JsonProperty;
 import com.fasterxml.jackson.annotation.JsonCreator;
 import com.fasterxml.jackson.annotation.JsonValue;
-import io.swagger.client.model.Category;
-import io.swagger.client.model.Pet;
-import io.swagger.client.model.Tag;
+import io.swagger.client.model.Animal;
 import io.swagger.v3.oas.annotations.media.Schema;
-import java.util.List;
 /**
  * Cat
  */
 
 
 
-public class Cat extends Pet implements OneOfAllPetsResponseItems, OneOfSinglePetResponsePet {
-  @JsonProperty("hunts")
-  private Boolean hunts = null;
+public class Cat extends Animal implements OneOfAllPetsResponseItems, OneOfSinglePetResponsePet {
+  @JsonProperty("declawed")
+  private Boolean declawed = null;
 
-  @JsonProperty("age")
-  private Integer age = null;
-
-  public Cat hunts(Boolean hunts) {
-    this.hunts = hunts;
+  public Cat declawed(Boolean declawed) {
+    this.declawed = declawed;
     return this;
   }
 
    /**
-   * Get hunts
-   * @return hunts
+   * Get declawed
+   * @return declawed
   **/
   @Schema(description = "")
-  public Boolean isHunts() {
-    return hunts;
+  public Boolean isDeclawed() {
+    return declawed;
   }
 
-  public void setHunts(Boolean hunts) {
-    this.hunts = hunts;
-  }
-
-  public Cat age(Integer age) {
-    this.age = age;
-    return this;
-  }
-
-   /**
-   * Get age
-   * @return age
-  **/
-  @Schema(description = "")
-  public Integer getAge() {
-    return age;
-  }
-
-  public void setAge(Integer age) {
-    this.age = age;
+  public void setDeclawed(Boolean declawed) {
+    this.declawed = declawed;
   }
 
 
@@ -81,14 +57,13 @@ public class Cat extends Pet implements OneOfAllPetsResponseItems, OneOfSinglePe
       return false;
     }
     Cat cat = (Cat) o;
-    return Objects.equals(this.hunts, cat.hunts) &&
-        Objects.equals(this.age, cat.age) &&
+    return Objects.equals(this.declawed, cat.declawed) &&
         super.equals(o);
   }
 
   @Override
   public int hashCode() {
-    return Objects.hash(hunts, age, super.hashCode());
+    return Objects.hash(declawed, super.hashCode());
   }
 
 
@@ -97,8 +72,7 @@ public class Cat extends Pet implements OneOfAllPetsResponseItems, OneOfSinglePe
     StringBuilder sb = new StringBuilder();
     sb.append("class Cat {\n");
     sb.append("    ").append(toIndentedString(super.toString())).append("\n");
-    sb.append("    hunts: ").append(toIndentedString(hunts)).append("\n");
-    sb.append("    age: ").append(toIndentedString(age)).append("\n");
+    sb.append("    declawed: ").append(toIndentedString(declawed)).append("\n");
     sb.append("}");
     return sb.toString();
   }
