@@ -24,15 +24,17 @@ This can only be done by the logged in user.
 ### Example
 ```java
 // Import classes:
-//import io.swagger.client.ApiException;
+//import io.swagger.client.ApiClient;
 //import io.swagger.client.api.UserApi;
+//import org.springframework.web.client.RestClientException;
 
+ApiClient defaultClient = new ApiClient();
 
-UserApi apiInstance = new UserApi();
+UserApi apiInstance = new UserApi(defaultClient);
 User body = new User(); // User | Created user object
 try {
     apiInstance.createUser(body);
-} catch (ApiException e) {
+} catch (RestClientException e) {
     System.err.println("Exception when calling UserApi#createUser");
     e.printStackTrace();
 }
@@ -66,15 +68,17 @@ Creates list of users with given input array
 ### Example
 ```java
 // Import classes:
-//import io.swagger.client.ApiException;
+//import io.swagger.client.ApiClient;
 //import io.swagger.client.api.UserApi;
+//import org.springframework.web.client.RestClientException;
 
+ApiClient defaultClient = new ApiClient();
 
-UserApi apiInstance = new UserApi();
+UserApi apiInstance = new UserApi(defaultClient);
 List<User> body = Arrays.asList(new User()); // List<User> | List of user object
 try {
     apiInstance.createUsersWithArrayInput(body);
-} catch (ApiException e) {
+} catch (RestClientException e) {
     System.err.println("Exception when calling UserApi#createUsersWithArrayInput");
     e.printStackTrace();
 }
@@ -108,15 +112,17 @@ Creates list of users with given input array
 ### Example
 ```java
 // Import classes:
-//import io.swagger.client.ApiException;
+//import io.swagger.client.ApiClient;
 //import io.swagger.client.api.UserApi;
+//import org.springframework.web.client.RestClientException;
 
+ApiClient defaultClient = new ApiClient();
 
-UserApi apiInstance = new UserApi();
+UserApi apiInstance = new UserApi(defaultClient);
 List<User> body = Arrays.asList(new User()); // List<User> | List of user object
 try {
     apiInstance.createUsersWithListInput(body);
-} catch (ApiException e) {
+} catch (RestClientException e) {
     System.err.println("Exception when calling UserApi#createUsersWithListInput");
     e.printStackTrace();
 }
@@ -152,15 +158,17 @@ This can only be done by the logged in user.
 ### Example
 ```java
 // Import classes:
-//import io.swagger.client.ApiException;
+//import io.swagger.client.ApiClient;
 //import io.swagger.client.api.UserApi;
+//import org.springframework.web.client.RestClientException;
 
+ApiClient defaultClient = new ApiClient();
 
-UserApi apiInstance = new UserApi();
+UserApi apiInstance = new UserApi(defaultClient);
 String username = "username_example"; // String | The name that needs to be deleted
 try {
     apiInstance.deleteUser(username);
-} catch (ApiException e) {
+} catch (RestClientException e) {
     System.err.println("Exception when calling UserApi#deleteUser");
     e.printStackTrace();
 }
@@ -194,16 +202,18 @@ Get user by user name
 ### Example
 ```java
 // Import classes:
-//import io.swagger.client.ApiException;
+//import io.swagger.client.ApiClient;
 //import io.swagger.client.api.UserApi;
+//import org.springframework.web.client.RestClientException;
 
+ApiClient defaultClient = new ApiClient();
 
-UserApi apiInstance = new UserApi();
+UserApi apiInstance = new UserApi(defaultClient);
 String username = "username_example"; // String | The name that needs to be fetched. Use user1 for testing.
 try {
     User result = apiInstance.getUserByName(username);
     System.out.println(result);
-} catch (ApiException e) {
+} catch (RestClientException e) {
     System.err.println("Exception when calling UserApi#getUserByName");
     e.printStackTrace();
 }
@@ -237,17 +247,19 @@ Logs user into the system
 ### Example
 ```java
 // Import classes:
-//import io.swagger.client.ApiException;
+//import io.swagger.client.ApiClient;
 //import io.swagger.client.api.UserApi;
+//import org.springframework.web.client.RestClientException;
 
+ApiClient defaultClient = new ApiClient();
 
-UserApi apiInstance = new UserApi();
+UserApi apiInstance = new UserApi(defaultClient);
 String username = "username_example"; // String | The user name for login
 String password = "password_example"; // String | The password for login in clear text
 try {
     String result = apiInstance.loginUser(username, password);
     System.out.println(result);
-} catch (ApiException e) {
+} catch (RestClientException e) {
     System.err.println("Exception when calling UserApi#loginUser");
     e.printStackTrace();
 }
@@ -282,14 +294,16 @@ Logs out current logged in user session
 ### Example
 ```java
 // Import classes:
-//import io.swagger.client.ApiException;
+//import io.swagger.client.ApiClient;
 //import io.swagger.client.api.UserApi;
+//import org.springframework.web.client.RestClientException;
 
+ApiClient defaultClient = new ApiClient();
 
-UserApi apiInstance = new UserApi();
+UserApi apiInstance = new UserApi(defaultClient);
 try {
     apiInstance.logoutUser();
-} catch (ApiException e) {
+} catch (RestClientException e) {
     System.err.println("Exception when calling UserApi#logoutUser");
     e.printStackTrace();
 }
@@ -322,16 +336,18 @@ This can only be done by the logged in user.
 ### Example
 ```java
 // Import classes:
-//import io.swagger.client.ApiException;
+//import io.swagger.client.ApiClient;
 //import io.swagger.client.api.UserApi;
+//import org.springframework.web.client.RestClientException;
 
+ApiClient defaultClient = new ApiClient();
 
-UserApi apiInstance = new UserApi();
+UserApi apiInstance = new UserApi(defaultClient);
 User body = new User(); // User | Updated user object
 String username = "username_example"; // String | name that need to be updated
 try {
     apiInstance.userUsernamePut(body, username);
-} catch (ApiException e) {
+} catch (RestClientException e) {
     System.err.println("Exception when calling UserApi#userUsernamePut");
     e.printStackTrace();
 }

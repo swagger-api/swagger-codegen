@@ -16,19 +16,18 @@ Method | HTTP request | Description
 ```java
 // Import classes:
 //import io.swagger.client.ApiClient;
-//import io.swagger.client.ApiException;
-//import io.swagger.client.Configuration;
 //import io.swagger.client.auth.*;
 //import io.swagger.client.api.DefaultApi;
+//import org.springframework.web.client.RestClientException;
 
-ApiClient defaultClient = Configuration.getDefaultApiClient();
+ApiClient defaultClient = new ApiClient();
 
 
-DefaultApi apiInstance = new DefaultApi();
+DefaultApi apiInstance = new DefaultApi(defaultClient);
 try {
     List<String> result = apiInstance.testMethod();
     System.out.println(result);
-} catch (ApiException e) {
+} catch (RestClientException e) {
     System.err.println("Exception when calling DefaultApi#testMethod");
     e.printStackTrace();
 }

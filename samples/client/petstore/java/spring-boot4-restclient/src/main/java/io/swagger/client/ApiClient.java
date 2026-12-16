@@ -11,7 +11,6 @@ import org.springframework.http.HttpRequest;
 import org.springframework.http.InvalidMediaTypeException;
 import org.springframework.http.MediaType;
 import org.springframework.http.ResponseEntity;
-import org.springframework.http.client.BufferingClientHttpRequestFactory;
 import org.springframework.http.client.ClientHttpRequestExecution;
 import org.springframework.http.client.ClientHttpRequestInterceptor;
 import org.springframework.http.client.ClientHttpResponse;
@@ -83,13 +82,19 @@ public class ApiClient {
     private DateFormat dateFormat;
 
     public ApiClient() {
-        this.restClient = buildRestClient();
-        init();
+        this(RestClient.builder().requestFactory(new JdkClientHttpRequestFactory()));
     }
 
+    /**
+     * Create the client from a {@link RestClient.Builder}, such as the one Spring Boot auto-configures.
+     * The builder keeps its own settings (request factory, timeouts, interceptors); the Jackson 3 converter
+     * with JsonNullable support and response buffering are added on top. The builder is changed in place,
+     * so pass a builder that is not shared (Spring Boot's {@code RestClient.Builder} bean is prototype-scoped).
+     * @param restClientBuilder builder for the underlying RestClient
+     */
     @Autowired
-    public ApiClient(RestClient restClient) {
-        this.restClient = restClient;
+    public ApiClient(RestClient.Builder restClientBuilder) {
+        this.restClient = buildRestClient(restClientBuilder);
         init();
     }
 
@@ -526,20 +531,21 @@ public class ApiClient {
 
     /**
      * Build the RestClient used to make HTTP requests, with Jackson 3 and JsonNullable support.
+     * @param builder builder to configure
      * @return RestClient
      */
-    protected RestClient buildRestClient() {
+    protected RestClient buildRestClient(RestClient.Builder builder) {
         final JsonMapper jsonMapper = JsonMapper.builder()
                 .addModule(new JsonNullableJackson3Module())
                 .disable(DeserializationFeature.FAIL_ON_UNKNOWN_PROPERTIES)
                 .build();
 
-        return RestClient.builder()
+        return builder
                 .configureMessageConverters(converters -> converters
                         .registerDefaults()
                         .withJsonConverter(new JacksonJsonHttpMessageConverter(jsonMapper)))
                 // This allows us to read the response more than once - Necessary for debugging.
-                .requestFactory(new BufferingClientHttpRequestFactory(new JdkClientHttpRequestFactory()))
+                .bufferContent((uri, method) -> true)
                 .build();
     }
 

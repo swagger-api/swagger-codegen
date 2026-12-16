@@ -20,15 +20,17 @@ For valid response try integer IDs with positive integer value.\\ \\ Negative or
 ### Example
 ```java
 // Import classes:
-//import io.swagger.client.ApiException;
+//import io.swagger.client.ApiClient;
 //import io.swagger.client.api.StoreApi;
+//import org.springframework.web.client.RestClientException;
 
+ApiClient defaultClient = new ApiClient();
 
-StoreApi apiInstance = new StoreApi();
+StoreApi apiInstance = new StoreApi(defaultClient);
 Long orderId = 789L; // Long | ID of the order that needs to be deleted
 try {
     apiInstance.deleteOrder(orderId);
-} catch (ApiException e) {
+} catch (RestClientException e) {
     System.err.println("Exception when calling StoreApi#deleteOrder");
     e.printStackTrace();
 }
@@ -65,12 +67,11 @@ Returns a map of status codes to quantities
 ```java
 // Import classes:
 //import io.swagger.client.ApiClient;
-//import io.swagger.client.ApiException;
-//import io.swagger.client.Configuration;
 //import io.swagger.client.auth.*;
 //import io.swagger.client.api.StoreApi;
+//import org.springframework.web.client.RestClientException;
 
-ApiClient defaultClient = Configuration.getDefaultApiClient();
+ApiClient defaultClient = new ApiClient();
 
 // Configure API key authorization: api_key
 ApiKeyAuth api_key = (ApiKeyAuth) defaultClient.getAuthentication("api_key");
@@ -78,11 +79,11 @@ api_key.setApiKey("YOUR API KEY");
 // Uncomment the following line to set a prefix for the API key, e.g. "Token" (defaults to null)
 //api_key.setApiKeyPrefix("Token");
 
-StoreApi apiInstance = new StoreApi();
+StoreApi apiInstance = new StoreApi(defaultClient);
 try {
     Map<String, Integer> result = apiInstance.getInventory();
     System.out.println(result);
-} catch (ApiException e) {
+} catch (RestClientException e) {
     System.err.println("Exception when calling StoreApi#getInventory");
     e.printStackTrace();
 }
@@ -115,16 +116,18 @@ For valid response try integer IDs with value &gt;&#x3D; 1 and &lt;&#x3D; 10.\\ 
 ### Example
 ```java
 // Import classes:
-//import io.swagger.client.ApiException;
+//import io.swagger.client.ApiClient;
 //import io.swagger.client.api.StoreApi;
+//import org.springframework.web.client.RestClientException;
 
+ApiClient defaultClient = new ApiClient();
 
-StoreApi apiInstance = new StoreApi();
+StoreApi apiInstance = new StoreApi(defaultClient);
 Long orderId = 789L; // Long | ID of pet that needs to be fetched
 try {
     Order result = apiInstance.getOrderById(orderId);
     System.out.println(result);
-} catch (ApiException e) {
+} catch (RestClientException e) {
     System.err.println("Exception when calling StoreApi#getOrderById");
     e.printStackTrace();
 }
@@ -158,16 +161,18 @@ Place an order for a pet
 ### Example
 ```java
 // Import classes:
-//import io.swagger.client.ApiException;
+//import io.swagger.client.ApiClient;
 //import io.swagger.client.api.StoreApi;
+//import org.springframework.web.client.RestClientException;
 
+ApiClient defaultClient = new ApiClient();
 
-StoreApi apiInstance = new StoreApi();
+StoreApi apiInstance = new StoreApi(defaultClient);
 Order body = new Order(); // Order | order placed for purchasing the pet
 try {
     Order result = apiInstance.placeOrder(body);
     System.out.println(result);
-} catch (ApiException e) {
+} catch (RestClientException e) {
     System.err.println("Exception when calling StoreApi#placeOrder");
     e.printStackTrace();
 }
