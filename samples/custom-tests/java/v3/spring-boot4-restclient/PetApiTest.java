@@ -8,6 +8,7 @@ import io.swagger.client.auth.ApiKeyAuth;
 import io.swagger.client.model.Animal;
 import io.swagger.client.model.Client;
 import io.swagger.client.model.Dog;
+import io.swagger.client.model.FakeBody;
 import io.swagger.client.model.ModelApiResponse;
 import io.swagger.client.model.OuterComposite;
 import io.swagger.client.model.Pet;
@@ -226,6 +227,19 @@ public class PetApiTest {
         assertEquals("PATCH /fake", lastRequestLine.get());
         assertTrue(lastBody.get().contains("\"client\":\"ping\""), lastBody.get());
         assertEquals("pong", result.getClient());
+    }
+
+    @Test
+    void fakeApiUsesMediaTypeWithCharset() {
+        FakeBody body = new FakeBody();
+        body.setNumber(new BigDecimal("42"));
+        body.setPatternWithoutDelimiter("AUR,rZ");
+
+        new FakeApi(apiClient).testEndpointParameters(body);
+
+        assertEquals("POST /fake", lastRequestLine.get());
+        assertEquals("application/json;charset=utf-8", lastHeaders.get().getFirst("Content-Type").replace(" ", "").toLowerCase());
+        assertTrue(lastBody.get().contains("\"number\":42"), lastBody.get());
     }
 
     @Test
