@@ -439,19 +439,24 @@ public class ApiClient {
      *     otherwise use the first one of the array.
      *
      * @param contentTypes The Content-Type array to select from
-     * @return MediaType The Content-Type header to use. If the given array is empty, JSON will be used.
+     * @return MediaType The Content-Type header to use. If the given array is empty, or has only
+     *         wildcard types such as {@code *}{@code /*} (not allowed as a Content-Type), JSON will be used.
      */
     public MediaType selectHeaderContentType(String[] contentTypes) {
-        if (contentTypes.length == 0) {
-            return MediaType.APPLICATION_JSON;
-        }
+        MediaType firstConcrete = null;
         for (String contentType : contentTypes) {
             MediaType mediaType = MediaType.parseMediaType(contentType);
+            if (mediaType.isWildcardType() || mediaType.isWildcardSubtype()) {
+                continue;
+            }
             if (isJsonMime(mediaType)) {
                 return mediaType;
             }
+            if (firstConcrete == null) {
+                firstConcrete = mediaType;
+            }
         }
-        return MediaType.parseMediaType(contentTypes[0]);
+        return firstConcrete != null ? firstConcrete : MediaType.APPLICATION_JSON;
     }
 
     /**

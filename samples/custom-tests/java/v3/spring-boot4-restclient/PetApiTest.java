@@ -1,8 +1,15 @@
 package io.swagger.client.api;
 
 import com.fasterxml.jackson.annotation.JsonInclude;
+import com.sun.net.httpserver.Headers;
 import com.sun.net.httpserver.HttpServer;
 import io.swagger.client.ApiClient;
+import io.swagger.client.auth.ApiKeyAuth;
+import io.swagger.client.model.Animal;
+import io.swagger.client.model.Client;
+import io.swagger.client.model.Dog;
+import io.swagger.client.model.ModelApiResponse;
+import io.swagger.client.model.OuterComposite;
 import io.swagger.client.model.Pet;
 import ch.qos.logback.classic.Level;
 import ch.qos.logback.classic.Logger;
@@ -16,9 +23,13 @@ import org.slf4j.LoggerFactory;
 import org.springframework.web.client.HttpClientErrorException;
 import org.springframework.web.client.HttpServerErrorException;
 
+import java.io.File;
 import java.io.IOException;
+import java.math.BigDecimal;
 import java.net.InetSocketAddress;
 import java.nio.charset.StandardCharsets;
+import java.nio.file.Files;
+import java.util.List;
 import java.util.concurrent.atomic.AtomicReference;
 import java.util.stream.Collectors;
 
@@ -36,6 +47,7 @@ public class PetApiTest {
     private UserApi userApi;
     private final AtomicReference<String> lastBody = new AtomicReference<>();
     private final AtomicReference<String> lastRequestLine = new AtomicReference<>();
+    private final AtomicReference<Headers> lastHeaders = new AtomicReference<>();
     private volatile int status = 200;
     private volatile String responseBody = "";
     private volatile String setCookie = "session=SECRET-COOKIE";
@@ -45,6 +57,7 @@ public class PetApiTest {
         server = HttpServer.create(new InetSocketAddress("localhost", 0), 0);
         server.createContext("/", exchange -> {
             lastRequestLine.set(exchange.getRequestMethod() + " " + exchange.getRequestURI());
+            lastHeaders.set(exchange.getRequestHeaders());
             lastBody.set(new String(exchange.getRequestBody().readAllBytes(), StandardCharsets.UTF_8));
             byte[] bytes = responseBody.getBytes(StandardCharsets.UTF_8);
             exchange.getResponseHeaders().add("Content-Type", "application/json");
@@ -136,6 +149,108 @@ public class PetApiTest {
         responseBody = "{}";
         userApi.getUserByName("a b/c+d%");
         assertEquals("GET /user/a%20b%2Fc%2Bd%25", lastRequestLine.get());
+    }
+
+    @Test
+    void uploadFileSendsMultipartWithFile() throws IOException {
+        File file = Files.createTempFile("upload", ".txt").toFile();
+        file.deleteOnExit();
+        Files.writeString(file.toPath(), "hello-upload");
+        responseBody = "{\"code\":200,\"type\":\"ok\",\"message\":\"uploaded\"}";
+
+        ModelApiResponse response = api.uploadFile(5L, "meta-data", file);
+
+        assertEquals("POST /pet/5/uploadImage", lastRequestLine.get());
+        assertTrue(lastHeaders.get().getFirst("Content-Type").startsWith("multipart/form-data"),
+                lastHeaders.get().getFirst("Content-Type"));
+        String body = lastBody.get();
+        assertTrue(body.contains("name=\"file\"; filename=\"" + file.getName() + "\""), body);
+        assertTrue(body.contains("hello-upload"), body);
+        assertTrue(body.contains("name=\"additionalMetadata\""), body);
+        assertTrue(body.contains("meta-data"), body);
+        assertEquals("uploaded", response.getMessage());
+        assertEquals(200, response.getCode());
+    }
+
+    @Test
+    void animalApiDeserializesSubtypeFromDiscriminator() {
+        responseBody = "{\"className\":\"Dog\",\"color\":\"black\",\"breed\":\"lab\"}";
+
+        Animal animal = new AnimalApi(apiClient).getAnimalById(3L);
+
+        assertEquals("GET /animal/3", lastRequestLine.get());
+        Dog dog = assertInstanceOf(Dog.class, animal);
+        assertEquals("lab", dog.getBreed());
+        assertEquals("black", dog.getColor());
+    }
+
+    @Test
+    void animalApiSendsFormUrlEncodedBody() {
+        new AnimalApi(apiClient).updateAnimalWithForm(3L, "rex", "sold");
+
+        assertEquals("POST /animal/3", lastRequestLine.get());
+        assertTrue(lastHeaders.get().getFirst("Content-Type").startsWith("application/x-www-form-urlencoded"),
+                lastHeaders.get().getFirst("Content-Type"));
+        assertTrue(lastBody.get().contains("name=rex"), lastBody.get());
+        assertTrue(lastBody.get().contains("status=sold"), lastBody.get());
+    }
+
+    @Test
+    void fakeApiSerializesOuterTypes() {
+        FakeApi fakeApi = new FakeApi(apiClient);
+
+        responseBody = "true";
+        assertEquals(Boolean.TRUE, fakeApi.fakeOuterBooleanSerialize(true));
+        assertEquals("POST /fake/outer/boolean", lastRequestLine.get());
+        assertEquals("true", lastBody.get());
+
+        responseBody = "{\"my_number\":1.5,\"my_string\":\"s\",\"my_boolean\":true}";
+        OuterComposite request = new OuterComposite();
+        request.setMyString("in");
+        OuterComposite composite = fakeApi.fakeOuterCompositeSerialize(request);
+        assertEquals("POST /fake/outer/composite", lastRequestLine.get());
+        assertTrue(lastBody.get().contains("\"my_string\":\"in\""), lastBody.get());
+        assertEquals(new BigDecimal("1.5"), composite.getMyNumber());
+        assertEquals("s", composite.getMyString());
+        assertEquals(Boolean.TRUE, composite.getMyBoolean());
+    }
+
+    @Test
+    void fakeApiUsesPatchForClientModel() {
+        responseBody = "{\"client\":\"pong\"}";
+        Client client = new Client();
+        client.setClient("ping");
+
+        Client result = new FakeApi(apiClient).testClientModel(client);
+
+        assertEquals("PATCH /fake", lastRequestLine.get());
+        assertTrue(lastBody.get().contains("\"client\":\"ping\""), lastBody.get());
+        assertEquals("pong", result.getClient());
+    }
+
+    @Test
+    void fakeApiSendsEnumQueryAndHeaderParameters() {
+        new FakeApi(apiClient).testEnumParameters(List.of("_abc", "-efg"), "-efg", List.of("_abc", "-efg"), "_abc", 1);
+
+        String requestLine = lastRequestLine.get();
+        assertTrue(requestLine.startsWith("GET /fake?"), requestLine);
+        assertTrue(requestLine.contains("enum_query_string_array=_abc%2C-efg"), requestLine);
+        assertTrue(requestLine.contains("enum_query_string=_abc"), requestLine);
+        assertTrue(requestLine.contains("enum_query_integer=1"), requestLine);
+        assertEquals("_abc,-efg", lastHeaders.get().getFirst("enum_header_string_array"));
+        assertEquals("-efg", lastHeaders.get().getFirst("enum_header_string"));
+    }
+
+    @Test
+    void fakeClassnameApiSendsApiKeyInQuery() {
+        responseBody = "{\"client\":\"ok\"}";
+        ((ApiKeyAuth) apiClient.getAuthentication("api_key_query")).setApiKey("QUERY-KEY");
+        Client client = new Client();
+        client.setClient("c");
+
+        new FakeClassnameTags123Api(apiClient).testClassname(client);
+
+        assertEquals("PATCH /fake_classname_test?api_key_query=QUERY-KEY", lastRequestLine.get());
     }
 
     @Test
